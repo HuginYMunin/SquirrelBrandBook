@@ -1,0 +1,40 @@
+[data-copy] { cursor: copy; }
+.colores { display: grid; gap: 12px; }
+.fila { display: grid; gap: 12px; }
+.f-base { grid-template-columns: 1fr 1fr .5fr; }
+.f-cinco { grid-template-columns: repeat(5, 1fr); }
+.bloque { display: flex; align-items: flex-start; width: 100%; min-height: 72px; padding: 14px 16px; font-size: 16px; }
+.bloque.alto { aspect-ratio: 236 / 300; height: 100%; }
+.f-base .bloque.alto { aspect-ratio: auto; min-height: clamp(160px, 16cqw, 300px); }
+.borde { box-shadow: inset 0 0 0 1px var(--gd2); }
+.pila { display: grid; gap: 12px; grid-template-rows: 1fr 1fr; }
+
+.paleta { display: grid; gap: 12px; }
+.ficha { display: grid; grid-template-columns: minmax(120px, 1.1fr) minmax(90px, .7fr) 2.4fr; gap: 16px; padding: 16px; font-size: 16px; align-items: start; min-height: clamp(110px, 10cqw, 158px); scroll-margin-top: 24px; }
+.ficha:has(+ .rampa) { min-height: 0; }
+.ficha[style*="#FFFFFF"] { box-shadow: inset 0 0 0 1px var(--gd2); }
+.hex { width: max-content; text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; text-decoration-color: transparent; transition: text-decoration-color .2s var(--curva); }
+.hex:hover { text-decoration-color: currentColor; }
+.ficha dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ficha dd { white-space: nowrap; }
+.rampa { display: grid; grid-template-columns: repeat(10, 1fr); margin-top: -12px; }
+.muestra { display: flex; align-items: flex-end; min-height: clamp(100px, 9cqw, 160px); padding: 10px; font-size: 13px; letter-spacing: 0; overflow: hidden; }
+
+.matices { scroll-margin-top: 24px; }
+.rotulo { color: var(--g73); margin: 0 0 16px; }
+.rotulo:not(:first-child) { margin-top: 48px; }
+.escala { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); padding-top: 40px; }
+.paso { position: relative; display: flex; flex-direction: column; align-items: center; min-height: clamp(320px, 34cqw, 516px); padding: 30px 2px 28px; font-size: 18px; text-align: center; min-width: 0; }
+.paso .aa { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-50%); font-size: clamp(24px, 3.2cqw, 50px); letter-spacing: 0; }
+.paso .h { margin-top: auto; font-size: clamp(10px, .95cqw, 16px); letter-spacing: 0; }
+.paso.es-marca { margin-top: -40px; padding-top: 70px; }
+.paso.es-marca .aa { top: calc(50% + 20px); }
+.paso .brand { position: absolute; top: 18px; left: 0; right: 0; }
+
+.proporcion { display: flex; min-height: clamp(160px, 20cqw, 260px); }
+.proporcion:only-child { min-height: clamp(280px, 40cqw, 838px); }
+.prop { padding: 16px; position: relative; font-size: 18px; min-width: 0; }
+.prop.borde { box-shadow: inset 0 0 0 1px var(--gd2); }
+.prop.mixto { display: flex; flex-direction: column; padding: 0; color: var(--negro); }
+.prop.mixto i { flex: 1; display: block; }
+.prop.mixto span { position: absolute; left: 16px; top: 16px; }

@@ -1,0 +1,122 @@
+grises = ["35353B", "4B4B53", "5E5E68", "73737D", "8A8A93", "A2A2A9", "BABABF", "D2D2D5", "EAEAEB", "F7F7F7"]
+neutros = ["CCC0B8", "D2C6BF", "D7CDC7", "DCD4CF", "E2DBD6", "E7E1DE", "EDE8E5", "F2EFED", "F8F6F5", "FDFDFD"]
+
+[[base]]
+nombre = "Cold Black"
+clave = "cold-black"
+hex = "111112"
+rgb = "17 17 18"
+cmyk = "21 21 0 84"
+pantone = "532 C"
+
+[[base]]
+nombre = "Absolute White"
+clave = "absolute-white"
+hex = "FFFFFF"
+rgb = "255 255 255"
+cmyk = "0 0 0 0"
+
+[[base]]
+nombre = "Grey"
+clave = "grey"
+hex = "EAEAEB"
+rgb = "234 234 235"
+cmyk = "10 7 7 0"
+pantone = "Cool Gray 1 C"
+
+[[base]]
+nombre = "Neutral"
+clave = "neutral"
+hex = "D7CDC7"
+rgb = "215 205 199"
+cmyk = "18 18 20 1"
+pantone = "Warm Gray 1 C"
+
+[[acentos]]
+nombre = "Coral agency"
+clave = "coral-agency"
+hex = "FD916E"
+rgb = "253 145 110"
+cmyk = "0 54 55 0"
+pantone = "1635 C"
+escala = ["D93500", "FE3F01", "FE5A25", "FD7549", "FD916E", "FDA386", "FDB69F", "FFC7B5", "FED9CD", "FFECE6"]
+aa = [0, 1]
+marca = 4
+
+[[acentos]]
+nombre = "Green events"
+clave = "green-events"
+hex = "46DCAD"
+rgb = "70 220 173"
+cmyk = "61 0 46 0"
+pantone = "3385 C"
+escala = ["01AD77", "09C288", "11D799", "25E1A6", "46DCAD", "68E1BB", "86E9CA", "A9EFD9", "C8F5E7", "EBFBF6"]
+aa = [0, 1]
+marca = 4
+
+[[acentos]]
+nombre = "Blue network"
+clave = "blue-network"
+hex = "50ACFA"
+rgb = "80 172 250"
+cmyk = "63 23 0 0"
+pantone = "284 C"
+escala = ["016BC5", "017DE6", "0B8EFD", "2D9DFC", "50ACFA", "6DBAFB", "8DC9FC", "A9D7FE", "C9E5FD", "E6F3FE"]
+aa = [0, 1]
+marca = 4
+
+[[acentos]]
+nombre = "Pink digital business"
+clave = "pink-digital-business"
+hex = "EC76B4"
+rgb = "236 118 180"
+cmyk = "6 66 0 0"
+pantone = "218 C"
+escala = ["D50070", "F10782", "F12B93", "ED51A3", "EC76B4", "EF8CC0", "F2A4CD", "F6BBDA", "F9D1E6", "FCE9F3"]
+aa = [0, 1]
+marca = 4
+
+[[acentos]]
+nombre = "Purple studios"
+clave = "purple-studios"
+hex = "A683E8"
+rgb = "166 131 232"
+cmyk = "49 52 0 0"
+pantone = "2655 C"
+escala = ["4C00DB", "5B0AF4", "7535EE", "8E5DEA", "A683E8", "B598EC", "C3ABF0", "D1BFF3", "E1D6F6", "EFE8FC"]
+aa = [2, 3]
+marca = 4
+
+[[terciarios]]
+nombre = "Solar yellow"
+clave = "solar-yellow"
+hex = "FDC031"
+rgb = "253 192 49"
+cmyk = "0 28 85 0"
+pantone = "123 C"
+escala = ["B57F00", "D39400", "F1A900", "FDB713", "FDC031", "FDCB56", "FED678", "FEE19D", "FEECC2", "FEF7E7"]
+aa = [0, 1]
+marca = 4
+
+[[terciarios]]
+nombre = "Earth brown"
+clave = "earth-brown"
+hex = "CB8842"
+rgb = "203 136 66"
+cmyk = "18 49 79 6"
+pantone = "722 C"
+escala = ["A25300", "B36009", "C16E17", "CB7B27", "CB8842", "D39D65", "DFB385", "E7C8A8", "F1DDC8", "FAF3EC"]
+aa = [1, 2]
+marca = 4
+
+[[terciarios]]
+nombre = "Teal electric"
+clave = "teal-electric"
+hex = "37CCCE"
+rgb = "55 204 206"
+cmyk = "65 0 26 0"
+pantone = "319 C"
+escala = ["019A9C", "09ABAD", "15B9BB", "23C5C7", "37CCCE", "5AD6D8", "80DEDF", "A2E8E9", "C6F1F2", "EBFAFA"]
+aa = [0, 1]
+marca = 4
+

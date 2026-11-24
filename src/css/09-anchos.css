@@ -1,0 +1,72 @@
+@media (max-width: 1180px) {
+  :root { --lateral: 248px; }
+  .pliego { grid-template-columns: minmax(0, 1fr); }
+  .pliego > .copia { position: static; max-width: 640px; }
+  .pliego.descargas { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 860px) {
+  :root { --margen: 16px; }
+  html { scroll-padding-top: 72px; }
+  .ficha, .matices, .apartado:target { scroll-margin-top: 72px; }
+  .barra { display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 25; height: 60px; padding: 0 var(--margen); background: var(--negro); color: var(--blanco); }
+  .menu { height: 44px; padding: 0 0 0 16px; }
+  .lateral { inset: 60px 0 0 0; width: 100%; padding-top: 16px; transform: translateY(-8px); opacity: 0; visibility: hidden; transition: opacity .24s var(--curva), transform .24s var(--curva), visibility 0s .24s; }
+  .lateral > .marca { display: none; }
+  .menu-abierto .lateral { transform: none; opacity: 1; visibility: visible; transition-delay: 0s; }
+  .menu-abierto { overflow: hidden; }
+  .sec-fila > a, .subs a { padding-left: var(--margen); }
+  .sec-fila > a { padding-block: 11px; font-size: 18px; }
+  .subs a { padding-block: 9px; font-size: 16px; }
+  .sec-abrir { width: 56px; }
+  .buscar { margin-inline: var(--margen); }
+  .caja-buscar kbd { display: none; }
+  main { margin-left: 0; min-height: calc(100dvh - 60px); }
+  .apertura { min-height: calc(100dvh - 60px); }
+  .portada { height: calc(100dvh - 60px); padding-top: 32px; }
+  .portada-titulo { font-size: clamp(48px, 15cqw, 96px); }
+  .cab { grid-template-columns: 64px 1fr; font-size: 18px; margin-bottom: 56px; }
+  .hoja { padding-top: 24px; }
+  .apertura-lista { margin: auto 0; }
+  .apertura-cab { flex-direction: column-reverse; gap: 8px; }
+  .apertura h1, .apertura-num { font-size: clamp(40px, 11cqw, 96px); }
+  .pie-libro { grid-template-columns: 1fr auto; gap: 4px 16px; font-size: 12px; }
+  .pie-libro span:nth-child(2) { display: none; }
+  .intro, .mapa, .especimen { grid-template-columns: minmax(0, 1fr); }
+  .intro { font-size: 18px; }
+  .mapa-sec ul { margin-left: 0; columns: 1; }
+  .mapa-titulo { grid-template-columns: 64px 1fr; }
+  .display { font-size: clamp(88px, 28cqw, 180px); }
+  .grande .copia { font-size: 20px; }
+  .ficha { grid-template-columns: 1fr auto; }
+  .ficha dl { grid-column: 1 / -1; }
+  .f-base { grid-template-columns: 1fr 1fr; }
+  .f-base .pila { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .f-cinco { grid-template-columns: repeat(2, 1fr); }
+  .bloque.alto { aspect-ratio: 2 / 1; }
+  .rampa { grid-template-columns: repeat(5, 1fr); }
+  .muestra { min-height: 88px; font-size: 11px; padding: 6px; }
+  .escala { grid-template-columns: repeat(5, 1fr); padding-top: 16px; }
+  .paso { min-height: 170px; padding-top: 20px; font-size: 15px; }
+  .paso.es-marca { margin-top: -16px; padding-top: 36px; }
+  .paso .brand { top: 8px; font-size: 13px; }
+  .paso .aa, .paso.es-marca .aa { top: 64%; }
+  .paso .h { font-size: 11px; }
+  .proporcion, .proporcion:only-child { min-height: 200px; }
+  .prop { font-size: 14px; padding: 10px; }
+  .prop.mixto span { left: 3px; top: 10px; font-size: 12px; }
+  .libreria { grid-template-columns: repeat(4, 1fr); }
+  .icono-lib span { opacity: 1; font-size: 11px; }
+  .aabb { font-size: clamp(160px, 46cqw, 300px); }
+  .glifos { font-size: clamp(26px, 8.6cqw, 52px); }
+  .paginador .a { font-size: 18px; }
+  .paginador .a .num { display: block; margin: 0; }
+  .boton { font-size: 18px; min-height: 56px; padding: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  @view-transition { navigation: none; }
+}
+@media print {
+  .lateral, .barra, .paginador, .visor, .aviso, .saltar { display: none !important; }
+  main { margin: 0; }
+}

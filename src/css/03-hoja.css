@@ -1,0 +1,88 @@
+main { margin-left: var(--lateral); min-height: 100vh; container-type: inline-size; }
+.hoja { padding: 36px var(--margen) 0; }
+
+.cab { display: grid; grid-template-columns: 156px 1fr; font-size: 20px; margin-bottom: clamp(72px, 9vw, 128px); }
+.cab h1 { font: inherit; }
+.cab h1 a { display: block; text-decoration: none; }
+.cab h1 a:hover { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.cab h1 span { display: block; color: var(--g73); }
+
+.apartado { font-size: clamp(24px, 2.2cqw, 32px); font-weight: 500; letter-spacing: 0; padding-top: 16px; border-top: 1px solid var(--gd2); margin-bottom: clamp(40px, 5cqw, 72px); }
+.apartado a { text-decoration: none; }
+.apartado a:hover { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.apartado:target { scroll-margin-top: 24px; }
+
+.pliego { display: grid; grid-template-columns: minmax(280px, min(30cqw, 440px)) minmax(0, 1fr); gap: clamp(32px, 4.5cqw, 88px); margin-bottom: clamp(72px, 8cqw, 136px); align-items: start; }
+.pliego > .copia { position: sticky; top: 36px; }
+.pliego.texto, .pliego.lamina, .pliego:not(:has(> .plancha)), .pliego:not(:has(> .copia)) { display: block; }
+.pliego.texto > .copia, .pliego:not(:has(> .plancha)) > .copia { position: static; max-width: 640px; }
+.pliego.lamina > .copia { position: static; max-width: 640px; margin-bottom: 40px; }
+.pliego.completa { margin-inline: calc(var(--margen) * -1); margin-bottom: 0; }
+.pliego.completa .zoom::before, .pliego.completa .zoom::after { display: none; }
+
+.pliego.oscuro { background: var(--negro); color: var(--blanco); margin-inline: calc(var(--margen) * -1); padding: clamp(40px, 5cqw, 72px) var(--margen); }
+.pliego.oscuro .label { color: var(--ga2); }
+.oscura .hoja, .oscura main { background: var(--negro); color: var(--blanco); }
+.oscura .cab h1 span, .oscura .paginador .dir, .oscura .paginador .num, .oscura .origen { color: var(--ga2); }
+.oscura .paginador { border-color: var(--g35); }
+.oscura .pliego.oscuro { margin-inline: 0; padding: 0; }
+
+.copia p + p, .copia p + ul, .copia ul + p, .copia ul + ul { margin-top: 1.33em; }
+.copia .label + p, .copia .label + ul { margin-top: .67em; }
+.copia p + .label, .copia ul + .label, .copia .botones + .label { margin-top: 2.2em; }
+.copia .label:first-child { margin-top: 0; }
+.label { font: inherit; color: var(--g73); }
+.copia strong { font-weight: 700; }
+.copia a.ref, .copia u { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+.copia a.ref:hover { text-decoration-thickness: 2px; }
+.grande .copia { font-size: clamp(20px, 1.7cqw, 28px); letter-spacing: 0; }
+.grande .copia p + p { margin-top: 1em; }
+.display { font-size: clamp(96px, 15cqw, 300px); line-height: .92; letter-spacing: -.02em; margin: 0 0 .25em -.03em; }
+.pliego:has(.display) .copia { max-width: none; }
+.titular { font-size: clamp(40px, 5cqw, 96px); line-height: .96; letter-spacing: -.02em; text-wrap: balance; }
+.titular.gris { color: var(--g8a); }
+.copia .titular + p, .copia .titular + .label { margin-top: 1.2em; }
+.copia p + .titular { margin-top: 1em; }
+.copia .titular + .titular { margin-top: 0; }
+.pliego:has(.titular) > .copia { max-width: none; }
+
+.lista li { position: relative; padding-left: 26px; }
+.lista li + li { margin-top: .5em; }
+.lista li::before { content: ""; position: absolute; left: 8px; top: .5em; width: 5px; height: 5px; background: currentColor; }
+
+.nota { position: relative; margin-top: 40px; max-width: 300px; padding: 14px 16px 14px 48px; font-size: 14px; color: var(--g73); background:
+  linear-gradient(var(--g8a), var(--g8a)) left top / 6px 6px no-repeat,
+  linear-gradient(var(--g8a), var(--g8a)) right top / 6px 6px no-repeat,
+  linear-gradient(var(--g8a), var(--g8a)) left bottom / 6px 6px no-repeat,
+  linear-gradient(var(--g8a), var(--g8a)) right bottom / 6px 6px no-repeat,
+  var(--gf7); }
+.nota::before { content: "i"; position: absolute; left: 16px; top: 14px; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; font-size: 11px; line-height: 1; }
+
+.fig { position: relative; }
+.fig + .fig { margin-top: 12px; }
+.zoom { display: block; cursor: zoom-in; position: relative; }
+.zoom::before, .zoom::after { content: ""; position: absolute; width: 10px; height: 10px; background: var(--negro); outline: 1px solid var(--blanco); opacity: 0; transition: opacity .2s var(--curva), transform .32s var(--curva); z-index: 1; pointer-events: none; }
+.zoom::before { left: 10px; top: 10px; transform: translate(10px, 10px); }
+.zoom::after { right: 10px; bottom: 10px; transform: translate(-10px, -10px); }
+.zoom:hover::before, .zoom:hover::after, .zoom:focus-visible::before, .zoom:focus-visible::after { opacity: 1; transform: none; }
+.fig img { width: 100%; }
+.fig figcaption { margin-top: 12px; font-size: 16px; }
+
+.panel { background: var(--gf7); }
+.panel-logo { display: grid; place-items: center; aspect-ratio: 1228 / 838; padding: 8%; }
+.panel-logo .logo { width: 62%; height: auto; }
+
+.paginador { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--gd2); margin: clamp(32px, 4cqw, 64px) var(--margen) 0; }
+.paginador > a { padding: 20px 0 40px; text-decoration: none; display: block; }
+.paginador .next { text-align: right; }
+.paginador .dir { display: flex; align-items: center; gap: 8px; color: var(--g73); font-size: 16px; margin-bottom: 8px; transition: transform .32s var(--curva); }
+.paginador .next .dir { justify-content: flex-end; }
+.paginador .a { display: block; font-size: 24px; letter-spacing: 0; }
+.paginador .a .num { margin-right: .5em; color: var(--g73); }
+.paginador .prev:hover .dir { transform: translateX(-6px); }
+.paginador .next:hover .dir { transform: translateX(6px); }
+
+.final { padding: 28px var(--margen) 34px; }
+.origen { margin-top: 10px; font-size: 12px; color: var(--g73); }
+.pie-libro { display: grid; grid-template-columns: 1fr auto 276px; gap: 32px; font-size: 14px; }
+.pie-libro span:last-child { text-align: right; }

@@ -1,0 +1,46 @@
+.en-apertura main { background: var(--negro); color: var(--blanco); }
+.en-apertura .paginador { border-color: var(--g35); margin-top: 0; }
+.en-apertura .paginador .dir, .en-apertura .paginador .num { color: var(--ga2); }
+
+.apertura { min-height: 100vh; min-height: 100dvh; padding: 36px var(--margen) 34px; display: flex; flex-direction: column; background: var(--negro); color: var(--blanco); }
+.apertura-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+.apertura h1, .apertura-num { font-size: clamp(72px, 9.6cqw, 160px); font-weight: 500; line-height: .96; letter-spacing: -.02em; margin-top: -.06em; text-wrap: balance; }
+.apertura-num { color: var(--ga2); font-variant-numeric: tabular-nums; flex: none; }
+.apertura-lista { margin: auto 0 auto 66.6%; padding: 48px 0; font-size: 18px; min-width: 260px; }
+.apertura-lista a { display: grid; grid-template-columns: 84px 1fr; padding: 2px 0; text-decoration: none; }
+.apertura-lista a:hover span:last-child { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.apertura-pie { margin-top: auto; }
+.tras-apertura { padding: 0 var(--margen); }
+.tras-apertura .pliego.completa { margin-bottom: 0; }
+
+.portada { position: relative; height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden; background: var(--negro); color: var(--blanco); padding: 44px var(--margen) 34px; display: flex; flex-direction: column; }
+.portada-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 100%; animation: abrir-foto 1.2s var(--curva) .15s both; }
+.kv { position: absolute; inset: 16px; animation: abrir-kv 1.2s var(--curva) .15s both; pointer-events: none; }
+.kv i { position: absolute; width: 12px; height: 12px; background: var(--blanco); }
+.kv i:nth-child(1) { left: 0; top: 0; }
+.kv i:nth-child(2) { right: 0; top: 0; }
+.kv i:nth-child(3) { left: 0; bottom: 0; }
+.kv i:nth-child(4) { right: 0; bottom: 0; }
+@keyframes abrir-foto { from { clip-path: inset(calc(50% - 72px) calc(50% - 72px)); } to { clip-path: inset(0); } }
+@keyframes abrir-kv { from { inset: calc(50% - 72px); } to { inset: 16px; } }
+.portada-titulo { position: relative; font-size: clamp(56px, 8.4cqw, 148px); line-height: .96; letter-spacing: -.02em; font-weight: 500; animation: subir .7s var(--curva) 1.05s both; }
+.portada-titulo span { display: block; color: var(--ga2); }
+@keyframes subir { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.portada-pie { position: relative; margin-top: auto; animation: subir .7s var(--curva) 1.2s both; }
+.portada-pie .pie-libro span:last-child { visibility: hidden; }
+
+.inicio-bloque { padding: clamp(96px, 12cqw, 200px) var(--margen) 34px; border-top: 1px solid var(--g35); background: var(--negro); color: var(--blanco); }
+.inicio-rotulo { font-size: 20px; margin-bottom: clamp(48px, 7cqw, 120px); }
+.intro { display: grid; grid-template-columns: repeat(2, minmax(0, 560px)); gap: clamp(32px, 6cqw, 120px); font-size: 20px; }
+.intro p + p { margin-top: 1.2em; }
+.mapa { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6cqw, 120px); margin-bottom: clamp(72px, 8cqw, 136px); }
+.mapa-sec { border-top: 1px solid var(--g35); padding: 14px 0 24px; }
+.mapa-titulo { display: grid; grid-template-columns: 84px 1fr; font-size: clamp(24px, 2.7cqw, 38px); letter-spacing: 0; text-decoration: none; }
+.mapa-titulo .num { font-size: 18px; letter-spacing: .01em; padding-top: .3em; }
+.mapa-titulo:hover { color: var(--ga2); }
+.mapa-sec ul { margin: 12px 0 0 84px; columns: 2; column-gap: 24px; font-size: 14px; }
+.mapa-sec li { break-inside: avoid; padding: 2px 0; }
+.mapa-sec li a { display: grid; grid-template-columns: 40px 1fr; text-decoration: none; color: var(--gba); }
+.mapa-sec li a:hover { color: var(--blanco); }
+.contra { min-height: 70vh; display: grid; place-items: center; background: var(--negro); color: var(--blanco); border-top: 1px solid var(--g35); }
+.contra .logo { width: clamp(160px, 16cqw, 300px); height: auto; }

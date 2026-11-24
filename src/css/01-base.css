@@ -1,0 +1,44 @@
+@font-face { font-family: "Neue Montreal"; src: url("fonts/neuemontreal-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("fonts/neuemontreal-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Neue Montreal"; src: url("fonts/neuemontreal-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --negro: #111112;
+  --blanco: #ffffff;
+  --g35: #35353b; --g4b: #4b4b53; --g5e: #5e5e68; --g73: #73737d; --g8a: #8a8a93;
+  --ga2: #a2a2a9; --gba: #bababf; --gd2: #d2d2d5; --gea: #eaeaeb; --gf7: #f7f7f7;
+  --gris-descargas: #b4b4b5;
+  --lateral: 288px;
+  --margen: 36px;
+  --curva: cubic-bezier(.65, 0, .35, 1);
+  --letra: "Neue Montreal", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; scrollbar-color: var(--gba) transparent; scrollbar-width: thin; }
+body {
+  margin: 0; background: var(--blanco); color: var(--negro);
+  font: 500 18px/1.2 var(--letra); letter-spacing: .01em;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+h1, h2, h3, p, ul, dl, dd, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+.icon { display: inline-block; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.num { font-variant-numeric: tabular-nums; }
+
+::selection { background: var(--negro); color: var(--blanco); }
+.lateral ::selection, .apertura ::selection, .inicio-bloque ::selection, .oscuro ::selection, .oscura ::selection { background: var(--blanco); color: var(--negro); }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+.saltar { position: fixed; left: var(--margen); top: -80px; z-index: 50; background: var(--blanco); color: var(--negro); padding: 10px 14px; }
+.saltar:focus { top: 12px; }
+
+@view-transition { navigation: auto; }
+.lateral { view-transition-name: indice; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; animation-timing-function: var(--curva); }
+::view-transition-group(indice) { animation: none; }
