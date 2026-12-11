@@ -14,7 +14,7 @@ Algunas cosas a tener en cuenta:
 
 - El servidor tiene que servir `.webp`, `.woff2` y `.svg` con su tipo MIME correcto. Cualquier configuración actual ya lo hace.
 - Conviene publicarla con HTTPS. El botón que copia los valores de color usa el portapapeles del navegador, que solo funciona bien en conexiones seguras.
-- Los nombres de los archivos de `assets/` no cambian de una versión a otra. Si se pone una caché larga, hay que invalidarla al actualizar, o dejar una caché corta para `app.css`, `app.js` y `busqueda.js`.
+- Los nombres de los archivos de `assets/` no cambian de una versión a otra. Si se pone una caché larga, hay que invalidarla al actualizar, o dejar una caché corta para `app.css`, `app.js`, `busqueda.js` y las imágenes de `assets/img`.
 - Ocupa unos 23 MB, casi todo imágenes.
 
 ## Servicios externos

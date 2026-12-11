@@ -57,7 +57,7 @@ SECCIONES = [
     ("5.0", "Tipografía", [
         ("5.1", "Introducción", [75]),
         ("5.2", "Familia", [76]),
-        ("5.3", "Especimen", [77]),
+        ("5.3", "Espécimen", [77]),
         ("5.4", "Interlineado", [78]),
         ("5.5", "Escala", [79]),
         ("5.6", "Tipografía Dont’s", [80]),
@@ -73,10 +73,10 @@ SECCIONES = [
         ("6.5", "Descargas", [90]),
     ], []),
     ("7.0", "Fotografía", [
-        ("7.0", "Concepto", [92]),
-        ("7.1", "Técnica", [93, 94, 95, 96]),
-        ("7.2", "Registros", [97, 98, 99]),
-        ("7.3", "Verticales", [100, 101]),
+        ("7.1", "Concepto", [92]),
+        ("7.2", "Técnica", [93, 94, 95, 96]),
+        ("7.3", "Registros", [97, 98, 99]),
+        ("7.4", "Verticales", [100, 101]),
         ("7.5", "Qué no", [102, 103]),
         ("7.6", "Descargas", [104]),
     ], []),
@@ -96,13 +96,13 @@ SECCIONES = [
         ("9.6", "Construir un mensaje", [133]),
     ], []),
     ("10.0", "Audiovisual", [
-        ("10.0", "Introducción", [135]),
-        ("10.1", "Principios", [136]),
-        ("10.2", "Video", [137]),
-        ("10.3", "Motion", [138, 139, 140]),
-        ("10.4", "Logotipo en movimiento", [141]),
-        ("10.5", "Formatos", [142]),
-        ("10.6", "Especificaciones y normas", [143]),
+        ("10.1", "Introducción", [135]),
+        ("10.2", "Principios", [136]),
+        ("10.3", "Video", [137]),
+        ("10.4", "Motion", [138, 139, 140]),
+        ("10.5", "Logotipo en movimiento", [141]),
+        ("10.6", "Formatos", [142]),
+        ("10.7", "Especificaciones y normas", [143]),
     ], []),
     ("11.0", "Digital", [
         ("11.1", "UI Kit básico", [145, 146, 147, 148, 149]),
@@ -113,11 +113,11 @@ SECCIONES = [
         ("11.6", "Descargas", [155]),
     ], []),
     ("12.0", "Ilustración", [
-        ("12.0", "Concepto", [157]),
-        ("12.1", "Colección", [158]),
-        ("12.2", "Tratamiento visual", [159]),
-        ("12.3", "Composición", [160]),
-        ("12.4", "Normas de uso", [161]),
+        ("12.1", "Concepto", [157]),
+        ("12.2", "Colección", [158]),
+        ("12.3", "Tratamiento visual", [159]),
+        ("12.4", "Composición", [160]),
+        ("12.5", "Normas de uso", [161]),
     ], []),
     ("13.0", "Presentaciones y plantillas", [
         ("13.1", "PPT", [163]),
@@ -133,7 +133,7 @@ SECCIONES = [
         ("14.6", "Descargas", [172]),
     ], []),
     ("15.0", "Eventos y ferias", [
-        ("15.0", "Eventos y ferias", [174, 175]),
+        ("15.1", "Eventos y ferias", [174, 175]),
     ], []),
     ("16.0", "Merchandising", [
         ("16.1", "Pautas", [177]),
@@ -171,7 +171,7 @@ PLANCHAS = {
 
 LOGOS = {"logo": 36, "logo-network": 48}
 
-SOLO_PLANCHA = {77}
+SOLO_PLANCHA = {77, 122, 123}
 
 NO_NOMBRES = {"Brand", "Aa", "RGB", "CMYK", "Pantone", "Matices de color", "Proporción en uso de color"}
 
@@ -215,6 +215,7 @@ def lineas(pagina):
     color_fondo = (round(f[0] * 255) << 16) | (round(f[1] * 255) << 8) | round(f[2] * 255)
     salida = []
     for nb, bloque in enumerate(pagina.get_text("dict")["blocks"]):
+        suelta = None
         for linea in bloque.get("lines", []):
             spans = [s for s in linea["spans"] if s["text"].strip()]
             if not spans:
@@ -224,7 +225,11 @@ def lineas(pagina):
                 bala = spans[0]["color"] != color_fondo
                 spans = spans[1:]
             if not spans:
+                suelta = (bala, linea["bbox"][1])
                 continue
+            if bala is None and suelta and abs(spans[0]["bbox"][1] - suelta[1]) < 4:
+                bala = suelta[0]
+            suelta = None
             caja = pymupdf.Rect(spans[0]["bbox"])
             for sp in spans[1:]:
                 caja |= pymupdf.Rect(sp["bbox"])
@@ -235,6 +240,7 @@ def lineas(pagina):
                     t = re.sub(r"^(\s*)(.*?)(\s*)$", r"\1**\2**\3", t)
                 texto += t
             texto = re.sub(r"\s+", " ", texto.replace("****", "")).strip()
+            texto = re.sub(r"^(\d+\.)(?=[^\s\d])", r"\1 ", texto)
             if bala:
                 texto = "• " + texto
             salida.append(dict(caja=caja, texto=texto, bloque=nb,
@@ -266,7 +272,7 @@ def clasificar(pagina):
     cabecera, nota, copia, figura = [], [], [], []
     for l in ls:
         c = l["caja"]
-        if (c.y0 < 85 and l["tam"] <= 24) or (c.y0 > 1020 and l["tam"] <= 16):
+        if (c.y0 < 85 and c.x0 < 600 and l["tam"] <= 24) or (c.y0 > 1020 and l["tam"] <= 16):
             cabecera.append(l)
         elif l["tam"] < 15.5 and caja_nota(c):
             nota.append(l)
@@ -281,14 +287,16 @@ def parrafos(copia):
     copia = sorted(copia, key=lambda l: (round(l["caja"].y0), l["caja"].x0))
     bloques = []
     anterior = None
+    x_lista = None
     for l in copia:
         texto = l["texto"]
         bala = texto[:1] in "•■▪"
         if bala:
             texto = texto[1:].strip()
+        num = re.match(r"\d+\. ", texto) is not None
         gris = es_gris(l["color"])
         nuevo = True
-        if anterior is not None and not bala:
+        if anterior is not None and not bala and not num:
             salto = l["caja"].y0 - anterior["caja"].y0
             mismo = gris == anterior["gris"] and abs(l["tam"] - anterior["tam"]) < 1
             cerca = salto <= l["tam"] * 1.45
@@ -297,7 +305,12 @@ def parrafos(copia):
             elif anterior["bala"] and cerca and abs(l["tam"] - anterior["tam"]) < 3:
                 nuevo = False
         if nuevo:
-            bloques.append(dict(texto=texto, gris=gris, tam=l["tam"], bala=bala))
+            if not num:
+                x_lista = None
+            elif x_lista is None:
+                x_lista = l["caja"].x0
+            nivel = 1 if num and l["caja"].x0 - x_lista > 15 else 0
+            bloques.append(dict(texto=texto, gris=gris, tam=l["tam"], bala=bala, num=num, nivel=nivel, y=l["caja"].y0))
             anterior = dict(caja=l["caja"], gris=gris, tam=l["tam"], x=l["caja"].x0, bala=bala, x0b=l["caja"].x0)
         else:
             previo = bloques[-1]["texto"]
@@ -310,17 +323,42 @@ def parrafos(copia):
 
 
 def escapar(texto):
-    if re.match(r"^(#|-|>|@|:::|\+\+\+|<|\\)", texto):
+    if re.match(r"^(#|-|>|@|:::|\+\+\+|<|\\|\||\d+\. )", texto):
         return "\\" + texto
     return texto
 
 
-def markdown_copia(copia):
+def tabla(copia, nota):
+    filas = {}
+    for l in copia:
+        filas.setdefault(round(l["caja"].y0 / 4), []).append(l)
+    filas = sorted((sorted(f, key=lambda l: l["caja"].x0) for f in filas.values() if len({round(l["caja"].x0 / 40) for l in f}) > 1),
+                   key=lambda f: f[0]["caja"].y0)
+    if not filas:
+        return copia, nota, None
+    columnas = [l["caja"].x0 for l in filas[0]]
+    arriba = filas[0][0]["caja"].y0
+    usadas = {id(l) for f in filas for l in f}
+    cabecera = [l for l in copia + nota if id(l) not in usadas and 0 < arriba - l["caja"].y0 < 70
+                and any(abs(l["caja"].x0 - x) < 4 for x in columnas)]
+    usadas |= {id(l) for l in cabecera}
+    celdas = [" ".join(l["plano"] for l in cabecera if abs(l["caja"].x0 - x) < 4) for x in columnas]
+    md = "| " + " | ".join(celdas) + " |\n|" + "---|" * len(columnas)
+    md += "".join("\n| " + " | ".join(l["plano"] for l in f) + " |" for f in filas)
+    return [l for l in copia if id(l) not in usadas], [l for l in nota if id(l) not in usadas], (arriba, md)
+
+
+def markdown_copia(copia, tab=None):
     salida = []
     for b in parrafos(copia):
+        if tab and b["y"] > tab[0]:
+            salida.append(tab[1])
+            tab = None
         t = re.sub(r"\s+", " ", b["texto"]).strip()
         if b["bala"]:
             salida.append("- " + t)
+        elif b["num"]:
+            salida.append("   " * b["nivel"] + t)
         elif b["tam"] >= 150:
             salida.append("# " + t)
         elif b["tam"] >= 48:
@@ -329,9 +367,12 @@ def markdown_copia(copia):
             salida.append("## " + t)
         else:
             salida.append(escapar(t))
+    if tab:
+        salida.append(tab[1])
     texto = ""
     for i, linea in enumerate(salida):
-        if i and not (linea.startswith("- ") and salida[i - 1].startswith("- ")):
+        lista = re.match(r"- |\s*\d+\. ", linea) and re.match(r"- |\s*\d+\. ", salida[i - 1])
+        if i and not lista:
             texto += "\n"
         texto += linea + "\n"
     return texto.strip()
@@ -374,16 +415,16 @@ def region(limpio, n, copia, nota, cabecera):
 
 def pulir_region(r):
     for ancla in (0, 36, 501, 656, 966):
-        if abs(r.x0 - ancla) < 14:
+        if 0 <= r.x0 - ancla < 14:
             r.x0 = ancla
     for ancla in (1884, 1920):
-        if abs(r.x1 - ancla) < 14:
+        if 0 <= ancla - r.x1 < 14:
             r.x1 = ancla
     for ancla in (0, 36, 206):
-        if abs(r.y0 - ancla) < 14:
+        if 0 <= r.y0 - ancla < 14:
             r.y0 = ancla
     for ancla in (1044, 1080):
-        if abs(r.y1 - ancla) < 14:
+        if 0 <= ancla - r.y1 < 14:
             r.y1 = ancla
     return pymupdf.Rect(round(r.x0), round(r.y0), round(r.x1), round(r.y1))
 
@@ -393,9 +434,43 @@ def doc_limpio():
     for pagina in d:
         for l in lineas(pagina):
             c = l["caja"]
-            if (c.y0 < 85 and l["tam"] <= 24) or (c.y0 > 1020 and l["tam"] <= 16):
+            if (c.y0 < 85 and c.x0 < 600 and l["tam"] <= 24) or (c.y0 > 1020 and l["tam"] <= 16):
                 pagina.add_redact_annot(c + (-1, -1, 1, 1))
         pagina.apply_redactions(images=0, graphics=0, text=0)
+    return d
+
+
+def sin_copia(limpio, n, copia, nota):
+    d = pymupdf.open()
+    d.insert_pdf(limpio, from_page=n - 1, to_page=n - 1)
+    pagina = d[0]
+    lineas_copia = copia + nota
+    if not lineas_copia:
+        return d
+    zona = pymupdf.Rect(lineas_copia[0]["caja"])
+    for l in lineas_copia:
+        zona |= l["caja"]
+        pagina.add_redact_annot(l["caja"] + (-1, -1, 1, 1), fill=False)
+    zona += (-30, -30, 20, 30)
+    fotos = [pymupdf.Rect(i["bbox"]) for i in pagina.get_image_info()]
+
+    def suelto(c):
+        dentro_zona = zona.x0 <= c.x0 and c.x1 <= zona.x1 and zona.y0 <= c.y0 and c.y1 <= zona.y1
+        return dentro_zona and not any((c + (-1, -1, 1, 1)).intersects(f) for f in fotos)
+
+    for dr in pagina.get_drawings():
+        c = dr["rect"]
+        if not suelto(c):
+            continue
+        if max(c.width, c.height) <= 14 or min(c.width, c.height) <= 2:
+            pagina.add_redact_annot(c + (-1, -1, 1, 1), fill=False)
+    for b in pagina.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            for s in l["spans"]:
+                c = pymupdf.Rect(s["bbox"])
+                if len(s["text"].strip()) <= 2 and suelto(c):
+                    pagina.add_redact_annot(c, fill=False)
+    pagina.apply_redactions(images=0, graphics=1, text=0)
     return d
 
 
@@ -473,19 +548,22 @@ def importar_pagina(d, limpio, n, titulo_sub, ultimo_apartado):
         texto, botones = descargas(pagina, copia)
         partes.append("::: descargas\n" + texto + "\n+++\n" + botones + "\n:::")
         return "\n\n".join(partes), sub
-    r = region(limpio, n, copia, nota, cabecera)
+    propias = ([], []) if n in SOLO_PLANCHA else (copia, nota)
+    hoja = sin_copia(limpio, n, *propias)
+    r = region(hoja, 1, *propias, cabecera)
     plancha = PLANCHAS.get(n)
     if plancha == "@matices":
         titulo = next(l["plano"] for l in copia + figura if l["plano"].startswith("Matices de ") and l["plano"] != "Matices de color")
         plancha = "@matices " + slug(titulo[len("Matices de "):])
     if plancha is None and r is not None:
         r = pulir_region(r)
-        nombre = guardar_figura(limpio, n, r, IMG / f"p{n:03d}")
+        nombre = guardar_figura(hoja, 1, r, IMG / f"p{n:03d}")
         alt = texto_figura(figura) or f"Lámina de la página {n} del PDF"
         plancha = f"@figura {nombre} | {alt}"
-    texto = "" if n in SOLO_PLANCHA else markdown_copia(copia)
-    if nota:
-        texto += ("\n\n" if texto else "") + "> " + " ".join(l["plano"] for l in sorted(nota, key=lambda l: l["caja"].y0))
+    copia_texto, nota_texto, tab = tabla(copia, nota)
+    texto = "" if n in SOLO_PLANCHA else markdown_copia(copia_texto, tab)
+    if nota_texto:
+        texto += ("\n\n" if texto else "") + "> " + " ".join(l["plano"] for l in sorted(nota_texto, key=lambda l: l["caja"].y0))
     if texto and copia and grande(copia):
         clases.append("grande")
     if texto and plancha:
@@ -665,6 +743,59 @@ def apretar(dibujos):
     return (u.x0, u.y0, u.x1, u.y1)
 
 
+def puntos(it):
+    if it[0] == "re":
+        return [it[1].tl, it[1].br]
+    if it[0] == "qu":
+        return [it[1].ul, it[1].lr]
+    return [q for q in it[1:] if isinstance(q, pymupdf.Point)]
+
+
+def franjas(valores):
+    grupos = []
+    for v in sorted(valores):
+        if grupos and v - grupos[-1][-1] < 60:
+            grupos[-1].append(v)
+        else:
+            grupos.append([v])
+    return [(g[0], g[-1]) for g in grupos]
+
+
+def celdas_sin_baldosa(trazos, lado=96):
+    piezas = []
+    for dr in trazos:
+        for it in dr["items"]:
+            ps = puntos(it)
+            piezas.append((dr, it, ps, sum(q.x for q in ps) / len(ps), sum(q.y for q in ps) / len(ps)))
+    cols = franjas([p[3] for p in piezas])
+    filas = franjas([p[4] for p in piezas])
+
+    def indice(franja, v):
+        return next(i for i, (a, b) in enumerate(franja) if a <= v <= b)
+
+    grupo = {}
+    for dr, it, ps, cx, cy in piezas:
+        grupo.setdefault((indice(filas, cy), indice(cols, cx)), []).append((dr, it, ps))
+    centro_x = [[] for _ in cols]
+    centro_y = [[] for _ in filas]
+    for (f, c), lista in grupo.items():
+        for dr, it, ps in lista:
+            centro_x[c] += [q.x for q in ps]
+            centro_y[f] += [q.y for q in ps]
+    celdas = []
+    for f, c in sorted(grupo):
+        cx = (min(centro_x[c]) + max(centro_x[c])) / 2
+        cy = (min(centro_y[f]) + max(centro_y[f])) / 2
+        dib = []
+        for dr, it, ps in grupo[(f, c)]:
+            if dib and dib[-1]["origen"] is dr:
+                dib[-1]["items"].append(it)
+            else:
+                dib.append(dict(dr, items=[it], origen=dr))
+        celdas.append(((cx - lado / 2, cy - lado / 2, cx + lado / 2, cy + lado / 2), dib))
+    return celdas
+
+
 def marcas(d):
     SVG.mkdir(parents=True, exist_ok=True)
     ICONOS.mkdir(parents=True, exist_ok=True)
@@ -684,13 +815,18 @@ def marcas(d):
     todos = [x for x in p.get_drawings() if x["rect"].x0 > 640 and 120 < x["rect"].y0 < 1044]
     baldosas = [x for x in todos if abs(x["rect"].width - x["rect"].height) < 1 and 80 < x["rect"].width < 140 and not es_marca(x)]
     baldosas.sort(key=lambda x: (round(x["rect"].y0 / 20), x["rect"].x0))
-    hechos = 0
-    for nombre, b in zip(nombres, baldosas):
+    celdas = []
+    for b in baldosas:
         r = b["rect"]
         dib = [x for x in todos if x is not b and dentro(x, (r.x0, r.y0, r.x1, r.y1)) and not (abs(x["rect"].width - r.width) < 1 and abs(x["rect"].height - r.height) < 1)]
+        celdas.append(((r.x0, r.y0, r.x1, r.y1), dib))
+    if not baldosas:
+        celdas = celdas_sin_baldosa([x for x in todos if "s" in x["type"]])
+    hechos = 0
+    for nombre, (caja, dib) in zip(nombres, celdas):
         if not dib:
             continue
-        svg = svg_marca(dib, (r.x0, r.y0, r.x1, r.y1), 24)
+        svg = svg_marca(dib, caja, 24)
         (ICONOS / f"{nombre}.svg").write_text(svg.replace("currentColor", "#111112"), encoding="utf-8")
         hechos += 1
     return hechos

@@ -1,5 +1,5 @@
 ---
-numero: 10.3
+numero: 10.4
 titulo: Motion
 paginas: 138, 139, 140
 ---
@@ -33,7 +33,7 @@ Las acciones sencillas son rápidas; las transformaciones más complejas requier
 
 Las duraciones son orientativas y no sustituyen los tiempos de las animaciones oficiales.
 +++
-@figura p139.webp | Tras cada transición, el contenido debe permanecer el tiempo suficiente para leerse. Referencia: 25 fps Microactivación 0,12–0,24 s 3–6 f Movimiento de un elemento 0,4–0,6 s 10–15 f Reorganización 0,6–1,0 s 15–25 f Apertura de marco 0,8–1,2 s 20–30 f Pixelado 0,3–0,6 s 8–15 f
+@figura p139.svg | Tras cada transición, el contenido debe permanecer el tiempo suficiente para leerse. Referencia: 25 fps Microactivación 0,12–0,24 s 3–6 f Movimiento de un elemento 0,4–0,6 s 10–15 f Reorganización 0,6–1,0 s 15–25 f Apertura de marco 0,8–1,2 s 20–30 f Pixelado 0,3–0,6 s 8–15 f
 :::
 
 # Curvas de animación

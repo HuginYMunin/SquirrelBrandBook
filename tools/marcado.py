@@ -50,6 +50,36 @@ def grupos(lineas):
         yield actual
 
 
+def numerada(items, ctx):
+    html, anterior = "", None
+    for nivel, texto in items:
+        if anterior is None:
+            html += "<ol class='lista numerada'><li>"
+        elif nivel > anterior:
+            html += "<ol><li>"
+        elif nivel < anterior:
+            html += "</li></ol></li><li>"
+        else:
+            html += "</li><li>"
+        html += en_linea(texto, ctx)
+        anterior = nivel
+    return html + "</li>" + ("</ol></li>" if anterior else "") + "</ol>"
+
+
+def tabla(filas, ctx):
+    celdas = [[c.strip() for c in f.strip().strip("|").split("|")] for f in filas]
+    cabeza = []
+    if len(celdas) > 1 and all(re.fullmatch(r":?-+:?", c) for c in celdas[1]):
+        cabeza, celdas = celdas[0], celdas[2:]
+    html = "<table class='tabla'>"
+    if cabeza:
+        html += "<thead><tr>" + "".join(f"<th scope='col'>{en_linea(c, ctx)}</th>" for c in cabeza) + "</tr></thead>"
+    html += "<tbody>"
+    for fila in celdas:
+        html += f"<tr><th scope='row'>{en_linea(fila[0], ctx)}</th>" + "".join(f"<td>{en_linea(c, ctx)}</td>" for c in fila[1:]) + "</tr>"
+    return html + "</tbody></table>"
+
+
 def piezas(lineas, ctx):
     salida = []
     for g in grupos(lineas):
@@ -88,9 +118,21 @@ def piezas(lineas, ctx):
                     else:
                         items[-1] += " " + g[i].strip()
                 salida.append("<ul class='lista'>" + "".join(f"<li>{en_linea(x, ctx)}</li>" for x in items) + "</ul>")
+            elif linea.startswith("|"):
+                filas = [linea]
+                while i + 1 < len(g) and g[i + 1].startswith("|"):
+                    i += 1
+                    filas.append(g[i])
+                salida.append(tabla(filas, ctx))
+            elif re.match(r"\d+\. ", linea):
+                items = [(0, linea.split(". ", 1)[1])]
+                while i + 1 < len(g) and re.match(r"\s*\d+\. ", g[i + 1]):
+                    i += 1
+                    items.append((1 if g[i][:1] == " " else 0, g[i].strip().split(". ", 1)[1]))
+                salida.append(numerada(items, ctx))
             else:
                 texto = [linea[1:] if linea.startswith("\\") else linea]
-                while i + 1 < len(g) and not re.match(r"^(@|<|#|> |- )", g[i + 1]):
+                while i + 1 < len(g) and not re.match(r"^(@|<|#|> |- |\||\s*\d+\. )", g[i + 1]):
                     i += 1
                     texto.append(g[i][1:] if g[i].startswith("\\") else g[i])
                 salida.append(f"<p>{en_linea(' '.join(texto), ctx)}</p>")
@@ -162,5 +204,6 @@ def texto_plano(cuerpo):
     t = re.sub(r"^@figura [^|\n]*\|?", "", t, flags=re.M)
     t = re.sub(r"^@\S+.*$", "", t, flags=re.M)
     t = re.sub(r"^(:::.*|\+\+\+|#+ |> |- )", "", t, flags=re.M)
+    t = re.sub(r"^\|[-:| ]+\|$", "", t, flags=re.M).replace("|", " ")
     t = t.replace("**", "").replace("\\", "")
     return re.sub(r"\s+", " ", t).strip()

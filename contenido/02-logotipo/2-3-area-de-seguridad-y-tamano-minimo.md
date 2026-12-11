@@ -15,15 +15,10 @@ El área de seguridad es de 2x, siendo x un módulo cuadrado equivalente al gros
 
 Para preservar su legibilidad, el logotipo no debe reproducirse por debajo del tamaño mínimo establecido.
 
-## Alto mínimo
-
-Digital
-
-24 px
-
-Impresión
-
-6 mm
+|  | Alto mínimo |
+|---|---|
+| Digital | 24 px |
+| Impresión | 6 mm |
 +++
 @figura p039.svg | X 2X 2X 24 px 6 mm
 :::

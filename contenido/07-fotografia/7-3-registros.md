@@ -1,5 +1,5 @@
 ---
-numero: 7.2
+numero: 7.3
 titulo: Registros
 paginas: 97, 98, 99
 ---

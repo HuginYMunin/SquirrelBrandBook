@@ -1,5 +1,5 @@
 ---
-numero: 10.5
+numero: 10.6
 titulo: Formatos
 paginas: 142
 ---

@@ -1,5 +1,5 @@
 ---
-numero: 12.1
+numero: 12.2
 titulo: Colección
 paginas: 158
 ---

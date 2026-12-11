@@ -1,6 +1,6 @@
 ---
 numero: 5.3
-titulo: Especimen
+titulo: Espécimen
 paginas: 77
 ---
 

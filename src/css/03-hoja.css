@@ -27,9 +27,9 @@ main { margin-left: var(--lateral); min-height: 100vh; container-type: inline-si
 .oscura .paginador { border-color: var(--g35); }
 .oscura .pliego.oscuro { margin-inline: 0; padding: 0; }
 
-.copia p + p, .copia p + ul, .copia ul + p, .copia ul + ul { margin-top: 1.33em; }
-.copia .label + p, .copia .label + ul { margin-top: .67em; }
-.copia p + .label, .copia ul + .label, .copia .botones + .label { margin-top: 2.2em; }
+.copia p + p, .copia p + ul, .copia ul + p, .copia ul + ul, .copia p + ol, .copia ol + p { margin-top: 1.33em; }
+.copia .label + p, .copia .label + ul, .copia .label + ol { margin-top: .67em; }
+.copia p + .label, .copia ul + .label, .copia ol + .label, .copia .botones + .label { margin-top: 2.2em; }
 .copia .label:first-child { margin-top: 0; }
 .label { font: inherit; color: var(--g73); }
 .copia strong { font-weight: 700; }
@@ -49,6 +49,16 @@ main { margin-left: var(--lateral); min-height: 100vh; container-type: inline-si
 .lista li { position: relative; padding-left: 26px; }
 .lista li + li { margin-top: .5em; }
 .lista li::before { content: ""; position: absolute; left: 8px; top: .5em; width: 5px; height: 5px; background: currentColor; }
+.numerada, .numerada ol { counter-reset: paso; }
+.numerada li { counter-increment: paso; }
+.numerada li::before { content: counter(paso) "."; left: 0; top: 0; width: auto; height: auto; background: none; }
+.numerada ol { margin-top: .5em; }
+.tabla { width: 100%; border-collapse: collapse; }
+.copia * + .tabla, .copia .tabla + * { margin-top: 1.33em; }
+.tabla th, .tabla td { text-align: left; font-weight: inherit; padding: .75em 0; border-bottom: 1px solid var(--gea); }
+.tabla td:last-child, .tabla th:last-child:not(:first-child) { width: 29%; }
+.tabla thead th { padding-top: 0; font-size: 14px; color: var(--g8a); }
+.oscuro .tabla th, .oscuro .tabla td { border-color: var(--g35); }
 
 .nota { position: relative; margin-top: 40px; max-width: 300px; padding: 14px 16px 14px 48px; font-size: 14px; color: var(--g73); background:
   linear-gradient(var(--g8a), var(--g8a)) left top / 6px 6px no-repeat,

@@ -1,5 +1,5 @@
 ---
-numero: 10.6
+numero: 10.7
 titulo: Especificaciones y normas
 paginas: 143
 ---
@@ -13,5 +13,5 @@ Como referencia, los másteres corporativos existentes utilizan 25 fps, aunque l
 
 Las especificaciones del medio de difusión prevalecen siempre sobre los valores orientativos de esta guía.
 +++
-@figura p143.webp | Edición / Máster ProRes 422 HQ; 4444 con alfa Distribución H.264 / H.265 según plataforma Color ITU-R BT.709 para SDR Audio EBU R 128 / ITU-R BS.1770 Accesibilidad ITU-R BT.1702 / WCAG 2.2 Ámbito Norma o guía
+@figura p143.svg | Edición / Máster ProRes 422 HQ; 4444 con alfa Distribución H.264 / H.265 según plataforma Color ITU-R BT.709 para SDR Audio EBU R 128 / ITU-R BS.1770 Accesibilidad ITU-R BT.1702 / WCAG 2.2 Ámbito Norma o guía
 :::

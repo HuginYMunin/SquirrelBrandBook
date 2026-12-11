@@ -1,5 +1,5 @@
 ---
-numero: 7.3
+numero: 7.4
 titulo: Verticales
 paginas: 100, 101
 ---
@@ -15,7 +15,7 @@ La escena nos indica la vertical, el color la confirma.
 
 El color va en la ropa o en un objeto (Corporativo), en los destellos (Cinético) o en la luz (Acento).
 +++
-@figura p100.webp | Vertical Qué cuenta Escenas Network Emisión y distribución Control central, continuidad, plató. Agency Rodaje publicitario Siempre con la marca o el producto visibles. Studios Ficción y documental Set, steadicam, etalonaje. Digital business Creadoras y creadores de contenido Pódcast en vídeo, gimbal urbano, directo. Events Directos Unidad móvil, escenario, pantalla LED.
+@figura p100.svg | Vertical Qué cuenta Escenas Network Emisión y distribución Control central, continuidad, plató. Agency Rodaje publicitario Siempre con la marca o el producto visibles. Studios Ficción y documental Set, steadicam, etalonaje. Digital business Creadoras y creadores de contenido Pódcast en vídeo, gimbal urbano, directo. Events Directos Unidad móvil, escenario, pantalla LED.
 :::
 
 # Matriz

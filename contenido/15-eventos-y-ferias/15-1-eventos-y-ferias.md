@@ -1,5 +1,5 @@
 ---
-numero: 15.0
+numero: 15.1
 titulo: Eventos y ferias
 paginas: 174, 175
 ---
@@ -11,7 +11,7 @@ A distancia, el logotipo en vertical y a gran escala sobre lonas, estructuras y 
 
 De cerca, la señalética orienta con el mismo lenguaje: titular a dos tonos, flecha de la iconografía oficial y fotografía de la marca.
 
-Cuando el espacio pertenece a una Business Unit, su logotipo y su color tomanel relevo sin cambiar la estructura.
+Cuando el espacio pertenece a una Business Unit, su logotipo y su color toman el relevo sin cambiar la estructura.
 
 > Cualquier aplicación de la marca, sea cual sea su formato o soporte, debe respetar fielmente todo lo establecido en este manual.
 +++

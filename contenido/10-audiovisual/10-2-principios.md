@@ -1,5 +1,5 @@
 ---
-numero: 10.1
+numero: 10.2
 titulo: Principios
 paginas: 136
 ---
@@ -13,5 +13,5 @@ Un sistema coherente con la identidad visual de Squirrel, que traslada sus princ
 
 Una expresión reconocible que refuerza la personalidad de la marca sin limitar la libertad creativa de cada pieza.
 +++
-@figura p136.webp | Con propósito Fluido Preciso Reactivo Introduce, conecta o dirige la atención. Nunca se mueve por decorar. Las transiciones aceleran y frenan de forma continua y natural. Cada elemento encuentra su lugar sin rebotes ni deformaciones. Un cambio puede activar otro y reorganizar el espacio.
+@figura p136.svg | Con propósito Fluido Preciso Reactivo Introduce, conecta o dirige la atención. Nunca se mueve por decorar. Las transiciones aceleran y frenan de forma continua y natural. Cada elemento encuentra su lugar sin rebotes ni deformaciones. Un cambio puede activar otro y reorganizar el espacio.
 :::

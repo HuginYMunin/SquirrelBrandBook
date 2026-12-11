@@ -1,5 +1,5 @@
 ---
-numero: 10.4
+numero: 10.5
 titulo: Logotipo en movimiento
 paginas: 141
 ---

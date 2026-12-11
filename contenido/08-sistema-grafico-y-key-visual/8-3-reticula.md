@@ -55,7 +55,9 @@ El área naranja de los esquemas marca el espacio de contenido; en la pieza fina
 ::: pliego
 Convivencia de Key Visual y logotipo
 
-La franja restringida tiene la misma altura que el logotipo, está centrada en su eje vertical y sobresale 3 módulos por cada lado. Ningún KeyVisual puede pisarla. El área de respeto del logotipo se mantiene siempre libre, como fija el capítulo 2. 1.La proporción de tamaño entre logotipo y KV es del doble de altura
+La franja restringida tiene la misma altura que el logotipo, está centrada en su eje vertical y sobresale 3 módulos por cada lado. Ningún KeyVisual puede pisarla. El área de respeto del logotipo se mantiene siempre libre, como fija el capítulo 2.
+
+1. La proporción de tamaño entre logotipo y KV es del doble de altura
 
 En el resto del visual el KeyVisual se coloca donde pida la composición, con las condiciones de siempre: entero, en retícula y con el cuadrado y el lado de su campo. La posición es libre fuera de los márgenes de respeto y restricción. Esta misma pauta es aplicable a las verticales de Squirrel
 +++

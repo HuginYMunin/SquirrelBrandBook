@@ -17,15 +17,10 @@ El área de seguridad es de 2x, siendo x un módulo cuadrado equivalente al gros
 
 Para preservar su legibilidad, el logotipo de Business Unit no debe reproducirse por debajo del tamaño mínimo establecido.
 
-Digital
-
-24 px
-
-Impresión
-
-6 mm
-
-> Alto mínimo
+|  | Alto mínimo |
+|---|---|
+| Digital | 24 px |
+| Impresión | 6 mm |
 +++
 @figura p050.svg | X 2X 24 px 6 mm
 :::

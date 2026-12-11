@@ -13,5 +13,5 @@ Esta estructura permite reconocer cada parte sin perder nunca de vista el conjun
 
 Los logotipos y composiciones definidos en este capítulo son artes finales cerrados. No deben reconstruirse, modificarse ni componerse manualmente.
 +++
-@figura p047.svg | El grupo La business unit El endosado WXYZSPORTS
+@figura p047.svg | El grupo La business unit El endosado
 :::

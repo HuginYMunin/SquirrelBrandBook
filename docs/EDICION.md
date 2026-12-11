@@ -87,6 +87,15 @@ se unen en un solo párrafo hasta la siguiente línea en blanco.
 - Elemento de lista
 - Otro elemento
 
+1. Paso numerado
+2. Otro paso
+   1. Subpaso, con tres espacios delante
+
+|  | Alto mínimo |
+|---|---|
+| Digital | 24 px |
+| Impresión | 6 mm |
+
 > Nota en caja pequeña, como las del PDF.
 +++
 @figura p063.webp | Texto alternativo que describe la figura | Pie opcional
@@ -138,7 +147,7 @@ Una línea que empieza por `@` inserta una pieza preparada:
 | `@acentos` / `@terciarios` | Fichas de los colores de Business Unit / terciarios. |
 | `@matices clave` | Escala de 10 matices y proporción de uso. La clave sale de `colores.toml`, p. ej. `@matices blue-network`. |
 | `@proporcion base` / `@proporcion clave` | Barra de proporciones de uso. |
-| `@especimen` | Especimen de Neue Montreal (5.3). |
+| `@especimen` | Espécimen de Neue Montreal (5.3). |
 | `@iconos` | Librería de iconos descargables (6.4). |
 
 Todos los colores se copian al pulsarlos.
@@ -164,7 +173,7 @@ Los valores están en `contenido/datos/colores.toml`. Para cambiar un color bast
 1. Deja el PDF en `fuente/squirrel_brandbook.pdf` (la carpeta `fuente/` no se sube al repositorio).
 2. Revisa las tablas del principio del script, que son las únicas que llevan números de página:
    - `SECCIONES`: qué páginas forman cada subsección.
-   - `PLANCHAS`: páginas que se pintan con un componente (colores, logo, especimen, iconos).
+   - `PLANCHAS`: páginas que se pintan con un componente (colores, logo, espécimen, iconos).
    - `LOGOS`: de qué páginas salen los logotipos.
    - `SOLO_PLANCHA` y `DESCARGAS`.
 

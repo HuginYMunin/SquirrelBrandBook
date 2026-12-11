@@ -1,5 +1,5 @@
 ---
-numero: 7.1
+numero: 7.2
 titulo: Técnica
 paginas: 93, 94, 95, 96
 ---
@@ -9,7 +9,7 @@ paginas: 93, 94, 95, 96
 ::: pliego
 ## Focal
 
-Focales de hasta 45 mm. (En retrato: de 24 a 35 mm. Damos preferencia a espacios abiertos y perspectivas «vivas».
+Focales de hasta 45 mm. (En retrato: de 24 a 35 mm). Damos preferencia a espacios abiertos y perspectivas «vivas».
 
 Usa preferentemente grandes aperturas para una profundidad de campo que proporcione planos diferenciados.
 
@@ -45,7 +45,7 @@ Gestos naturales. Es válida la mirada a cámara si es natural (solo en registro
 ::: pliego
 ## Composición áurea
 
-Nos valemos de la Espiral Áurea como herramienta compositiva. Esta proporción está presente en diversas figuras de la naturaleza y es una constante en el mundo del arte. Por lo que aporta harmonía y ritmo.
+Nos valemos de la Espiral Áurea como herramienta compositiva. Esta proporción está presente en diversas figuras de la naturaleza y es una constante en el mundo del arte. Por lo que aporta armonía y ritmo.
 +++
 @figura p095.webp | Ejemplos para horizontal y vertical
 :::

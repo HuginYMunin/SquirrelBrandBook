@@ -19,7 +19,7 @@ Green Events para Squirrel Events.
 
 Blue Network para Squirrel Network.
 
-Pink Social para Squirrel Social.
+Pink Digital Business para Squirrel Digital Business.
 
 Purple Studios para Squirrel Studios.
 +++

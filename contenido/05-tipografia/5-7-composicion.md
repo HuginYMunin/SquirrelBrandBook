@@ -11,9 +11,8 @@ La información debe organizarse de forma clara, dejando que los contrastes prop
 
 El color puede utilizarse de dos formas dentro de la composición tipográfica:
 
-Cuando color y negro conviven dentro de un mismo titular o cuerpo de texto, el color se reserva siempre para el tramo final.
-
-Puede aplicarse a un elemento completo cuando este funciona como una unidad autónoma de información o jerarquía, por ejemplo, un título breve o un rótulo.
+- Cuando color y negro conviven dentro de un mismo titular o cuerpo de texto, el color se reserva siempre para el tramo final.
+- Puede aplicarse a un elemento completo cuando este funciona como una unidad autónoma de información o jerarquía, por ejemplo, un título breve o un rótulo.
 
 Nunca se utiliza para destacar palabras o fragmentos situados en posiciones intermedias.
 

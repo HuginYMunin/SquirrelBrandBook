@@ -15,7 +15,7 @@ Los logotipos de Squirrel y sus verticales se adaptan a los modos claro y oscuro
 
 La tipografía Neue Montreal articula la comunicación mediante una escala jerárquica que organiza titulares, textos y elementos de interfaz. Sus diferentes tamaños y pesos permiten estructurar la información con claridad, asegurando una experiencia visual consistente, flexible y reconocible en cualquier dispositivo.
 +++
-@figura p145.webp | Logotipo Escala tipográfica
+@figura p145.svg | Logotipo Escala tipográfica
 :::
 
 ::: pliego
@@ -33,7 +33,7 @@ Cada Business Unit utiliza su propio color corporativo para reforzar su identida
 
 Los colores terciarios amplían las posibilidades expresivas del sistema, pero no sustituyen los colores identificativos de las Business Units.
 +++
-@figura p146.webp | Paleta base Paleta Business Unit Paleta Terciarios
+@figura p146.webp | Paleta base Paleta Business Unit Paleta Terciarios Pink Digital Business Purple Studios #4C00DB
 :::
 
 ::: pliego
@@ -43,7 +43,7 @@ Se organizan en tres tamaños —Large, Medium y Small— y cinco variantes: Sol
 
 Cada variante contempla cinco estados de interacción: Default, Hover, Pressed, Focus y Disabled, garantizando una respuesta visual consistente.
 
-Los botones de icono siguen los mismos principios de diseño y comportamiento, manteniendo la coherencia del sistema en toda la interfaz.
+Los botones de icono siguen los mismos principios de diseño y comportamiento que el resto de los componentes.
 +++
 @figura p147.webp | Estados de botones Botones de iconos Escala de botones
 :::
@@ -65,9 +65,9 @@ Se establecen diferentes intensidades de desenfoque y sombra para diferenciar pl
 ::: pliego
 ## Iconografía y elementos de interfaz
 
-El sistema cuenta con una biblioteca de iconos disponible en tres tamaños (24, 32 y 40 px), diseñada para garantizar consistencia visual y adaptabilidad a diferentes contextos.
+El sistema cuenta con una biblioteca de iconos disponible en tres tamaños (24, 32 y 40 px), diseñada para garantizar la consistencia visual y la adaptabilidad a diferentes contextos.
 
-Se complementa con un conjunto de componentes de interfaz, como desplegables, campos de formulario, pestañas, paginación y controles interactivos, que permiten construir experiencias funcionales, intuitivas y visualmente uniformes.
+La biblioteca se complementa con un conjunto de elementos de interfaz, como desplegables, campos de formulario, pestañas, paginación y controles interactivos, que permiten construir experiencias funcionales, intuitivas y visualmente uniformes.
 +++
 @figura p149.webp | Elementos de interfaz Iconografía
 :::
